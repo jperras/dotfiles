@@ -15,22 +15,21 @@ vim.keymap.set("n", "go", ":previous<CR>", { silent = true })
 vim.keymap.set("n", "<leader>r", ":%s/\<<C-r><C-w>\>/", { silent = false })
 
 -- Telescope mappings (replace fzf.vim)
-local tb = require('telescope.builtin')
-vim.keymap.set('n', '<leader>f', tb.find_files)
-vim.keymap.set('n', '<leader>g', tb.buffers)
-vim.keymap.set('n', '<leader>l', tb.live_grep)
-vim.keymap.set('n', '<leader>j', tb.current_buffer_fuzzy_find)
+vim.keymap.set('n', '<leader>f', function() require('telescope.builtin').find_files() end)
+vim.keymap.set('n', '<leader>g', function() require('telescope.builtin').buffers() end)
+vim.keymap.set('n', '<leader>l', function() require('telescope.builtin').live_grep() end)
+vim.keymap.set('n', '<leader>j', function() require('telescope.builtin').current_buffer_fuzzy_find() end)
 vim.keymap.set({'n', 'v'}, '<leader>s', function()
   if vim.fn.mode() == 'v' then
     vim.cmd([[normal! "zy]])
-    tb.grep_string({ search = vim.fn.getreg('z') })
+    require('telescope.builtin').grep_string({ search = vim.fn.getreg('z') })
   else
-    tb.grep_string()
+    require('telescope.builtin').grep_string()
   end
 end)
 
 -- Nvim-tree
-vim.keymap.set('n', '<leader>e', require('nvim-tree.api').tree.toggle)
+vim.keymap.set('n', '<leader>e', function() require('nvim-tree.api').tree.toggle() end)
 
 -- LSP-like mappings (COC replacements) set on LspAttach too
 vim.api.nvim_create_autocmd('LspAttach', {
