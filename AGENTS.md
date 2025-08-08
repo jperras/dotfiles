@@ -1,0 +1,20 @@
+# AGENT GUIDE (vim-dotfiles)
+- Build/Setup: nvim --headless +"PlugInstall --sync" +qall || true; nvim --headless +"PlugUpdate --sync" +qall
+- Health: nvim --headless +"checkhealth" +qall
+- Lint (Vimscript): pipx run vim-vint --enable-neovim .vimrc .
+- Lint single file: pipx run vim-vint --enable-neovim path/to/file.vim
+- Lint JSON: jq -e . coc-settings.json
+- Tests: none yet. If adding Vader (junegunn/vader.vim):
+  - All tests: nvim --headless -u NONE -c "set rtp+=vader.vim" -c "set rtp+=." -c "Vader! test/*" +qall
+  - Single test: nvim --headless -u NONE -c "set rtp+=vader.vim" -c "set rtp+=." -c "Vader! test/my_case.vader" +qall
+- Code Style (Google Vimscript guide):
+  - Indent 2 spaces; ≤80 cols; prefer single quotes; regex: \m\C; use =~# / =~?
+  - Names: FunctionNamesLikeThis; augroup_names_like_this; variable_names_like_this; scope prefixes g:/s:/b:/l:/a:/v:
+  - Functions: use function! … abort; prefer autoload + script-local; avoid globals; use normal!
+  - Types: use is# for strings; explicit type() checks; avoid coercions
+  - Autocmds: unique augroups; start with autocmd!; prefer setlocal
+  - Errors: try/catch; match error codes; echo sparingly
+- Repo specifics:
+  - This repo configures Vim/Neovim via .vimrc and coc-settings.json; run PlugInstall then checkhealth on first use
+  - Cursor/Copilot rules: none found (.cursor/, .cursorrules, .github/copilot-instructions.md); Copilot.vim installed
+- Tip: install ripgrep (brew install ripgrep) for :Rg mappings used here
